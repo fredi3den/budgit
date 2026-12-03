@@ -1,7 +1,15 @@
 package app.budgit.ui
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -17,6 +25,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -43,6 +52,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
@@ -88,16 +98,29 @@ private fun IconPicker(selected: String, color: Color, onSelect: (String) -> Uni
     ) {
         PickableIcons.forEach { (key, icon) ->
             val isSel = key == selected
+            val bg by animateColorAsState(
+                if (isSel) color.copy(alpha = 0.25f) else MaterialTheme.colorScheme.surfaceContainerHigh,
+                label = "iconBg",
+            )
+            val tint by animateColorAsState(
+                if (isSel) color else MaterialTheme.colorScheme.onSurfaceVariant,
+                label = "iconTint",
+            )
+            val scale by animateFloatAsState(
+                if (isSel) 1.12f else 1f,
+                spring(dampingRatio = Spring.DampingRatioMediumBouncy),
+                label = "iconScale",
+            )
             Box(
                 Modifier
                     .size(44.dp)
-                    .clip(CircleShape)
-                    .background(if (isSel) color.copy(alpha = 0.3f) else MaterialTheme.colorScheme.surfaceVariant)
-                    .then(if (isSel) Modifier.border(2.dp, color, CircleShape) else Modifier)
+                    .graphicsLayer { scaleX = scale; scaleY = scale }
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(bg)
                     .clickable { onSelect(key) },
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(icon, contentDescription = key, tint = if (isSel) color else MaterialTheme.colorScheme.onSurfaceVariant)
+                Icon(icon, contentDescription = key, tint = tint)
             }
         }
     }
@@ -111,15 +134,24 @@ private fun ColorPicker(selected: Long, onSelect: (Long) -> Unit) {
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         PickableColors.forEach { c ->
+            val isSel = c == selected
+            val scale by animateFloatAsState(
+                if (isSel) 1.15f else 1f,
+                spring(dampingRatio = Spring.DampingRatioMediumBouncy),
+                label = "colorScale",
+            )
             Box(
                 Modifier
                     .size(36.dp)
+                    .graphicsLayer { scaleX = scale; scaleY = scale }
                     .clip(CircleShape)
                     .background(Color(c))
                     .clickable { onSelect(c) },
                 contentAlignment = Alignment.Center,
             ) {
-                if (c == selected) Icon(Icons.Filled.Check, contentDescription = "Selected", tint = Color.White)
+                AnimatedVisibility(isSel, enter = scaleIn() + fadeIn(), exit = scaleOut() + fadeOut()) {
+                    Icon(Icons.Filled.Check, contentDescription = "Selected", tint = Color.White)
+                }
             }
         }
     }
