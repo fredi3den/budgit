@@ -1,78 +1,114 @@
 package app.budgit.ui
 
-import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
+import androidx.compose.material3.Typography
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import app.budgit.R
 
-// Fallback palette (Android 11 and older), generated from a purple seed like the app icon.
-private val LightColors = lightColorScheme(
-    primary = Color(0xFF6750A4),
-    onPrimary = Color(0xFFFFFFFF),
-    primaryContainer = Color(0xFFEADDFF),
-    onPrimaryContainer = Color(0xFF21005D),
-    secondary = Color(0xFF625B71),
-    secondaryContainer = Color(0xFFE8DEF8),
-    onSecondaryContainer = Color(0xFF1D192B),
-    tertiary = Color(0xFF7D5260),
-    tertiaryContainer = Color(0xFFFFD8E4),
-    onTertiaryContainer = Color(0xFF31111D),
-    background = Color(0xFFFEF7FF),
-    surface = Color(0xFFFEF7FF),
-    surfaceContainerLowest = Color(0xFFFFFFFF),
-    surfaceContainerLow = Color(0xFFF7F2FA),
-    surfaceContainer = Color(0xFFF3EDF7),
-    surfaceContainerHigh = Color(0xFFECE6F0),
-    surfaceContainerHighest = Color(0xFFE6E0E9),
+// Brand palette
+val Cream = Color(0xFFFAF7F2)
+val Coral = Color(0xFFFF6B6B)
+val CoralSoft = Color(0xFFFFE3E1)
+val Mint = Color(0xFF4ECDC4)
+val MintSoft = Color(0xFFDDF6F3)
+val Sunny = Color(0xFFFFE66D)
+val SunnySoft = Color(0xFFFFF6CC)
+val Lavender = Color(0xFFA78BFA)
+val Ink = Color(0xFF2B2522)
+val InkSoft = Color(0xFF8C837D)
+val Line = Color(0xFFEEE7DF)
+
+private val Colors = lightColorScheme(
+    primary = Coral,
+    onPrimary = Color.White,
+    primaryContainer = CoralSoft,
+    onPrimaryContainer = Color(0xFF7A1F1F),
+    secondary = Mint,
+    onSecondary = Color.White,
+    secondaryContainer = MintSoft,
+    onSecondaryContainer = Color(0xFF0F4E49),
+    tertiary = Sunny,
+    onTertiary = Ink,
+    tertiaryContainer = SunnySoft,
+    onTertiaryContainer = Color(0xFF5A4A00),
+    background = Cream,
+    onBackground = Ink,
+    surface = Cream,
+    onSurface = Ink,
+    surfaceVariant = Color(0xFFF3EEE8),
+    onSurfaceVariant = InkSoft,
+    surfaceTint = Color.Transparent,
+    surfaceContainerLowest = Color.White,
+    surfaceContainerLow = Color.White,
+    surfaceContainer = Color.White,
+    surfaceContainerHigh = Color.White,
+    surfaceContainerHighest = Color(0xFFF3EEE8),
+    outline = Color(0xFFD9D0C7),
+    outlineVariant = Line,
+    error = Color(0xFFE5484D),
+    onError = Color.White,
+    errorContainer = Color(0xFFFFE1E1),
+    onErrorContainer = Color(0xFF7A1616),
+    inverseSurface = Ink,
+    inverseOnSurface = Cream,
+    inversePrimary = Color(0xFFFFB3AE),
 )
 
-private val DarkColors = darkColorScheme(
-    primary = Color(0xFFD0BCFF),
-    onPrimary = Color(0xFF381E72),
-    primaryContainer = Color(0xFF4F378B),
-    onPrimaryContainer = Color(0xFFEADDFF),
-    secondary = Color(0xFFCCC2DC),
-    secondaryContainer = Color(0xFF4A4458),
-    onSecondaryContainer = Color(0xFFE8DEF8),
-    tertiary = Color(0xFFEFB8C8),
-    tertiaryContainer = Color(0xFF633B48),
-    onTertiaryContainer = Color(0xFFFFD8E4),
-    background = Color(0xFF141218),
-    surface = Color(0xFF141218),
-    surfaceContainerLowest = Color(0xFF0F0D13),
-    surfaceContainerLow = Color(0xFF1D1B20),
-    surfaceContainer = Color(0xFF211F26),
-    surfaceContainerHigh = Color(0xFF2B2930),
-    surfaceContainerHighest = Color(0xFF36343B),
+val Nunito = FontFamily(
+    Font(R.font.nunito_regular, FontWeight.Normal),
+    Font(R.font.nunito_semibold, FontWeight.SemiBold),
+    Font(R.font.nunito_bold, FontWeight.Bold),
+    Font(R.font.nunito_extrabold, FontWeight.ExtraBold),
+    Font(R.font.nunito_black, FontWeight.Black),
+)
+
+private fun TextStyle.nunito(weight: FontWeight, size: Int? = null, line: Int? = null) = copy(
+    fontFamily = Nunito,
+    fontWeight = weight,
+    fontSize = size?.sp ?: fontSize,
+    lineHeight = line?.sp ?: lineHeight,
+    letterSpacing = 0.sp,
+)
+
+private val Base = Typography()
+private val AppTypography = Typography(
+    displayLarge = Base.displayLarge.nunito(FontWeight.Black),
+    displayMedium = Base.displayMedium.nunito(FontWeight.Black),
+    displaySmall = Base.displaySmall.nunito(FontWeight.Black),
+    headlineLarge = Base.headlineLarge.nunito(FontWeight.Black, 32, 38),
+    headlineMedium = Base.headlineMedium.nunito(FontWeight.ExtraBold, 28, 34),
+    headlineSmall = Base.headlineSmall.nunito(FontWeight.ExtraBold, 24, 30),
+    titleLarge = Base.titleLarge.nunito(FontWeight.ExtraBold, 20, 26),
+    titleMedium = Base.titleMedium.nunito(FontWeight.ExtraBold, 16, 22),
+    titleSmall = Base.titleSmall.nunito(FontWeight.Bold, 14, 20),
+    bodyLarge = Base.bodyLarge.nunito(FontWeight.SemiBold),
+    bodyMedium = Base.bodyMedium.nunito(FontWeight.SemiBold),
+    bodySmall = Base.bodySmall.nunito(FontWeight.SemiBold),
+    labelLarge = Base.labelLarge.nunito(FontWeight.ExtraBold),
+    labelMedium = Base.labelMedium.nunito(FontWeight.Bold),
+    labelSmall = Base.labelSmall.nunito(FontWeight.Bold),
 )
 
 private val AppShapes = Shapes(
-    extraSmall = RoundedCornerShape(8.dp),
-    small = RoundedCornerShape(12.dp),
+    extraSmall = RoundedCornerShape(10.dp),
+    small = RoundedCornerShape(14.dp),
     medium = RoundedCornerShape(20.dp),
-    large = RoundedCornerShape(28.dp),
+    large = RoundedCornerShape(24.dp),
     extraLarge = RoundedCornerShape(32.dp),
 )
 
-/** Material You: follows the phone's light/dark mode and, on Android 12+, its wallpaper colors. */
+/** Playful light theme: warm cream base with coral, mint and sunny yellow accents. */
 @Composable
 fun BudgitTheme(content: @Composable () -> Unit) {
-    val dark = isSystemInDarkTheme()
-    val context = LocalContext.current
-    val colors = when {
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
-            if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        dark -> DarkColors
-        else -> LightColors
-    }
-    MaterialTheme(colorScheme = colors, shapes = AppShapes, content = content)
+    MaterialTheme(colorScheme = Colors, typography = AppTypography, shapes = AppShapes, content = content)
 }

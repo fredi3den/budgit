@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import app.budgit.formatMoney
 
 /** Counts smoothly from the previous value to [target] (exact at the end, no float rounding). */
@@ -46,8 +47,17 @@ fun AnimatedMoney(
     modifier: Modifier = Modifier,
     color: Color = Color.Unspecified,
     fontWeight: FontWeight? = null,
+    alignEnd: Boolean = false,
 ) {
-    Text(formatMoney(animatedCents(cents), currency), modifier, style = style, color = color, fontWeight = fontWeight, maxLines = 1)
+    Text(
+        formatMoney(animatedCents(cents), currency),
+        modifier,
+        style = style,
+        color = color,
+        fontWeight = fontWeight,
+        maxLines = 1,
+        textAlign = if (alignEnd) TextAlign.End else null,
+    )
 }
 
 /** Slightly shrinks a card while it is pressed. */

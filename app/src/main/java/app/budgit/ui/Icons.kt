@@ -3,7 +3,9 @@ package app.budgit.ui
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
+import app.budgit.Category
 
 /** Icons the user can pick for a budget or goal, stored by key. */
 val PickableIcons: List<Pair<String, ImageVector>> = listOf(
@@ -45,24 +47,41 @@ private val iconMap = PickableIcons.toMap()
 
 fun iconFor(key: String): ImageVector = iconMap[key] ?: Icons.Filled.MoreHoriz
 
-/** Colors the user can pick, as ARGB. */
+/** Playful colors the user can pick, as ARGB. */
 val PickableColors: List<Long> = listOf(
-    0xFFE57373, // red
-    0xFF64B5F6, // blue
-    0xFF81C784, // green
-    0xFFBA68C8, // purple
-    0xFFFF8A65, // orange
-    0xFF4DB6AC, // teal
-    0xFFF06292, // pink
-    0xFF9575CD, // violet
-    0xFF4FC3F7, // light blue
-    0xFFAED581, // lime
-    0xFFA1887F, // brown
-    0xFF90A4AE, // grey
+    0xFFFF6B6B, // coral
+    0xFF4ECDC4, // mint
+    0xFFFFD93D, // sunny
+    0xFFA78BFA, // lavender
+    0xFF60A5FA, // sky
+    0xFFFF9F68, // peach
+    0xFFF472B6, // pink
+    0xFF6BCB77, // green
+    0xFF2EC4B6, // teal
+    0xFFFB923C, // orange
+    0xFFC08457, // caramel
+    0xFF94A3B8, // slate
 )
 
-val NotBudgetedColor = Color(0xFFFFD54F)
-val SavingsColor = Color(0xFF7986CB)
+val NotBudgetedColor = Color(0xFFFFE66D)
+val SavingsColor = Color(0xFF4ECDC4)
+
+/** Text/icon color that reads well on top of [background]. */
+fun contentOn(background: Color): Color = if (background.luminance() > 0.55f) Ink else Color.White
+
+fun categoryColor(c: Category): Color = when (c) {
+    Category.FIXED -> Coral
+    Category.LIVING -> Mint
+    Category.FUN -> Color(0xFFFFC93C)
+    Category.OTHER -> Lavender
+}
+
+fun categoryIcon(c: Category): ImageVector = when (c) {
+    Category.FIXED -> Icons.Filled.Home
+    Category.LIVING -> Icons.Filled.ShoppingCart
+    Category.FUN -> Icons.Filled.Celebration
+    Category.OTHER -> Icons.Filled.MoreHoriz
+}
 
 /** First palette color not used yet, so new items get distinct colors. */
 fun nextColor(used: List<Long>): Long =

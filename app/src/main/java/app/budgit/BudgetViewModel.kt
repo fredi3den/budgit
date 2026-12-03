@@ -69,6 +69,23 @@ class BudgetViewModel(app: Application) : AndroidViewModel(app) {
         data.copy(budgets = list)
     }
 
+    /** Adds the chosen templates as budgets, with the amounts the user entered. */
+    fun addTemplates(chosen: List<Pair<Template, Long>>) = update { data ->
+        data.copy(
+            budgets = data.budgets + chosen.map { (t, cents) ->
+                Budget(
+                    id = UUID.randomUUID().toString(),
+                    name = t.name,
+                    amountCents = cents,
+                    icon = t.icon,
+                    color = t.color,
+                    category = t.category.key,
+                    frequency = t.frequency,
+                )
+            }
+        )
+    }
+
     // ---- Saving goals ----
 
     fun saveGoal(goal: SavingGoal) = update { data ->
