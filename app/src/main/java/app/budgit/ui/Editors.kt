@@ -149,7 +149,7 @@ private fun ColorPicker(selected: Long, onSelect: (Long) -> Unit) {
                     .clickable { onSelect(c) },
                 contentAlignment = Alignment.Center,
             ) {
-                AnimatedVisibility(isSel, enter = scaleIn() + fadeIn(), exit = scaleOut() + fadeOut()) {
+                androidx.compose.animation.AnimatedVisibility(visible = isSel, enter = scaleIn() + fadeIn(), exit = scaleOut() + fadeOut()) {
                     Icon(Icons.Filled.Check, contentDescription = "Selected", tint = Color.White)
                 }
             }
